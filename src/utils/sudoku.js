@@ -12,11 +12,11 @@ export function hasConflict(board, index, value) {
   const boxRow = Math.floor(row / 3) * 3;
   const boxCol = Math.floor(col / 3) * 3;
   for (let i = 0; i < 9; i++) {
-    if (board[row * 9 + i] === value) return true;
-    if (board[i * 9 + col] === value) return true;
+    if (row * 9 + i !== index && board[row * 9 + i] === value) return true;
+    if (i * 9 + col !== index && board[i * 9 + col] === value) return true;
     const r = boxRow + Math.floor(i / 3);
     const c = boxCol + (i % 3);
-    if (board[r * 9 + c] === value) return true;
+    if (r * 9 + c !== index && board[r * 9 + c] === value) return true;
   }
   return false;
 }
@@ -37,10 +37,12 @@ function solve(board) {
 const REMOVE = { easy: 35, medium: 45, hard: 55 };
 
 export function generatePuzzle(difficulty) {
+  const count = REMOVE[difficulty];
+  if (count === undefined) throw new Error(`Unknown difficulty: "${difficulty}"`);
   const solution = Array(81).fill(0);
   solve(solution);
   const puzzle = [...solution];
-  shuffle([...Array(81).keys()]).slice(0, REMOVE[difficulty]).forEach(i => { puzzle[i] = 0; });
+  shuffle([...Array(81).keys()]).slice(0, count).forEach(i => { puzzle[i] = 0; });
   return { puzzle, solution };
 }
 

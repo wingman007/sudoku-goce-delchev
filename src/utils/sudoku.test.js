@@ -42,6 +42,9 @@ describe('generatePuzzle', () => {
     const { puzzle, solution } = generatePuzzle('easy')
     puzzle.forEach((v, i) => { if (v !== 0) expect(v).toBe(solution[i]) })
   })
+  it('throws for unknown difficulty', () => {
+    expect(() => generatePuzzle('bananas')).toThrow()
+  })
 })
 
 describe('isSolved', () => {
