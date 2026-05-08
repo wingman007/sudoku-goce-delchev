@@ -1,6 +1,6 @@
 # Sudoku — Goce Delchev
 
-A polished, browser-based Sudoku game built for high school students at **"Goce Delchev"** school in Štip, North Macedonia. Play three difficulty levels, enjoy smooth keyboard navigation, and celebrate every win with a confetti shower.
+A polished, browser-based Sudoku game built for high school students at **"Yane Sandanski" High School of Natural Sciences and Mathematics** in Goce Delchev, Bulgaria. Play three difficulty levels, enjoy smooth keyboard navigation, and celebrate every win with a confetti shower.
 
 > Screenshot coming soon
 
