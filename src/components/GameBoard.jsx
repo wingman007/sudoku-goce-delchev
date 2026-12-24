@@ -1,5 +1,6 @@
-import { useReducer, useEffect, useCallback } from 'react'
+import { useReducer, useEffect, useCallback, useState } from 'react'
 import { generatePuzzle, isSolved } from '../utils/sudoku'
+import { formatTime, getBestTime, recordTime } from '../utils/time'
 import { Cell } from './Cell'
 import { NumberPad } from './NumberPad'
 import { WinModal } from './WinModal'
@@ -44,6 +45,24 @@ export function GameBoard({ difficulty, onNewGame }) {
   const { puzzle, solution, original, selected, errors, won } = state
   const selectedValue = selected !== null ? puzzle[selected] : 0
 
+  const [startedAt] = useState(() => Date.now())
+  const [elapsed, setElapsed] = useState(0)
+  const [best] = useState(() => getBestTime(difficulty))
+  const [result, setResult] = useState(null) // set once, on the first win
+
+  useEffect(() => {
+    if (result) return
+    const seconds = () => Math.floor((Date.now() - startedAt) / 1000)
+    if (won) {
+      const time = seconds()
+      setElapsed(time)
+      setResult({ time, isNewBest: recordTime(difficulty, time) })
+      return
+    }
+    const id = setInterval(() => setElapsed(seconds()), 1000)
+    return () => clearInterval(id)
+  }, [won, result, startedAt, difficulty])
+
   const handleKeyDown = useCallback((e) => {
     if (selected === null) return
     const n = parseInt(e.key)
@@ -70,6 +89,10 @@ export function GameBoard({ difficulty, onNewGame }) {
 
   return (
     <div className="game-board-wrapper">
+      <div className="game-times">
+        <span role="timer" aria-label="Elapsed time">⏱ {formatTime(elapsed)}</span>
+        {best !== null && <span>🏆 Best {formatTime(best)}</span>}
+      </div>
       <div className="game-grid">
         {puzzle.map((value, idx) => (
           <Cell
@@ -88,7 +111,7 @@ export function GameBoard({ difficulty, onNewGame }) {
         onInput={v => dispatch({ type: 'INPUT_NUMBER', value: v })}
         onErase={() => dispatch({ type: 'ERASE_CELL' })}
       />
-      {won && <WinModal difficulty={difficulty} onPlayAgain={onNewGame} />}
+      {won && <WinModal difficulty={difficulty} result={result} onPlayAgain={onNewGame} />}
     </div>
   )
 }
