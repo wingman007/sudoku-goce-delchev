@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatTime } from '../utils/time'
 
 const COLORS = ['#7c6aff','#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff9ff3']
 
@@ -28,7 +29,7 @@ function Confetti() {
   )
 }
 
-export function WinModal({ difficulty, onPlayAgain }) {
+export function WinModal({ difficulty, result, onPlayAgain }) {
   const [show, setShow] = useState(false)
   useEffect(() => { const t = setTimeout(() => setShow(true), 100); return () => clearTimeout(t) }, [])
   const label = difficulty.charAt(0).toUpperCase() + difficulty.slice(1)
@@ -38,7 +39,8 @@ export function WinModal({ difficulty, onPlayAgain }) {
       <div className="win-card">
         <div className="win-emoji">🎉</div>
         <h2 className="win-title">You solved it!</h2>
-        <p className="win-subtitle">{label} completed</p>
+        <p className="win-subtitle">{label} completed{result && ` in ${formatTime(result.time)}`}</p>
+        {result?.isNewBest && <p className="win-best">New best time!</p>}
         <button className="win-btn" onClick={onPlayAgain}>Play Again</button>
       </div>
     </div>

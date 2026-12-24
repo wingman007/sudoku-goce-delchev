@@ -1,3 +1,5 @@
+import { formatTime, getBestTimes } from '../utils/time'
+
 const DIFFICULTIES = [
   { id: 'easy',   label: 'Easy',   desc: '35 cells to fill', color: '#6bcb77' },
   { id: 'medium', label: 'Medium', desc: '45 cells to fill', color: '#ffd93d' },
@@ -5,6 +7,7 @@ const DIFFICULTIES = [
 ]
 
 export function StartScreen({ onStart, theme, onToggleTheme }) {
+  const best = getBestTimes()
   return (
     <div className="start-screen">
       <button className="icon-btn theme-toggle-start" onClick={onToggleTheme} aria-label="Toggle theme">
@@ -23,6 +26,7 @@ export function StartScreen({ onStart, theme, onToggleTheme }) {
             >
               <span className="diff-label" style={{ color: d.color }}>{d.label}</span>
               <span className="diff-desc">{d.desc}</span>
+              {Number.isFinite(best[d.id]) && <span className="diff-best">🏆 {formatTime(best[d.id])}</span>}
             </button>
           ))}
         </div>

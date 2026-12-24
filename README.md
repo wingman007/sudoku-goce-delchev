@@ -10,6 +10,7 @@ A polished, browser-based Sudoku game built for high school students at **"Yane 
 
 - **Dark / Light mode** — one-click theme toggle, persisted for the session
 - **3 difficulty levels** — Easy, Medium, and Hard
+- **Timer and best times** — each game is timed; the fastest win per difficulty is saved in the browser
 - **Confetti win animation** — a burst of confetti when the board is solved correctly
 - **Keyboard navigation** — move between cells with Arrow keys; enter digits with 1–9; clear a cell with Backspace
 - **Smart highlighting** — the active cell's row, column, and 3×3 box are highlighted to guide focus
@@ -21,8 +22,8 @@ A polished, browser-based Sudoku game built for high school students at **"Yane 
 
 | Layer | Choice |
 |-------|--------|
-| Bundler | Vite 5 |
-| UI | React 18 |
+| Bundler | Vite 8 |
+| UI | React 19 |
 | Unit testing | Vitest + @testing-library/react |
 | Styling | CSS Custom Properties (vanilla CSS) |
 | Font | Google Fonts — Poppins |
